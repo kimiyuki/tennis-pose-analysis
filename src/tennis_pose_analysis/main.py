@@ -14,8 +14,8 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-from tennis_serve.segment import assign_segment_indexes, ensure_auto_segments, label_key, read_segments
-from tennis_serve.web import run_server
+from tennis_pose_analysis.segment import assign_segment_indexes, ensure_auto_segments, label_key, read_segments
+from tennis_pose_analysis.web import run_server
 
 
 MODEL_URL = (
@@ -279,7 +279,7 @@ def write_summary(
     path.write_text(
         "\n".join(
             [
-                "# Tennis Serve Pose Summary",
+                "# Tennis Pose Analysis Summary",
                 "",
                 f"- input_video: `{input_video}`",
                 f"- output_dir: `{output_dir}`",
@@ -598,7 +598,7 @@ def open_web(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="tennis-serve")
+    parser = argparse.ArgumentParser(prog="tennis-pose-analysis")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     analyze = subparsers.add_parser("analyze", help="Analyze a tennis practice video with MediaPipe Pose.")

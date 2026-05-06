@@ -1,5 +1,5 @@
 [project]
-name = "tennis-serve"
+name = "tennis-pose-analysis"
 version = "0.1.0"
 description = "Tennis wall-practice pose analysis pipeline."
 authors = [
@@ -14,7 +14,7 @@ readme = "README.md"
 requires-python = ">=3.10,<3.13"
 
 [project.scripts]
-tennis-serve = "tennis_serve.main:main"
+tennis-pose-analysis = "tennis_pose_analysis.main:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -24,7 +24,7 @@ build-backend = "hatchling.build"
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tennis_serve"]
+packages = ["src/tennis_pose_analysis"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"src/tennis_serve/web_assets" = "tennis_serve/web_assets"
+"src/tennis_pose_analysis/web_assets" = "tennis_pose_analysis/web_assets"

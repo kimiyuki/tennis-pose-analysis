@@ -1,4 +1,4 @@
-# tennis-serve
+# tennis-pose-analysis
 
 テニスの壁打ち動画を、毎回同じ形式でフォーム分析用の素材に分解するための実験プロジェクトです。
 
@@ -22,13 +22,13 @@ uv sync
 ## 実行
 
 ```bash
-uv run tennis-serve analyze videos/my-kabeuchi.mp4
+uv run tennis-pose-analysis analyze videos/my-kabeuchi.mp4
 ```
 
 初回確認など、短い範囲だけ処理したい場合:
 
 ```bash
-uv run tennis-serve analyze videos/my-kabeuchi.mp4 --max-seconds 30
+uv run tennis-pose-analysis analyze videos/my-kabeuchi.mp4 --max-seconds 30
 ```
 
 出力先は既定で `outputs/<動画ファイル名>/` です。
@@ -49,7 +49,7 @@ outputs/my-kabeuchi/
 `analyze` 後に、`pose.csv` から候補区間を作れます。
 
 ```bash
-uv run tennis-serve segment outputs/my-kabeuchi --force
+uv run tennis-pose-analysis segment outputs/my-kabeuchi --force
 ```
 
 現状の自動分類は、後で手修正するための粗い候補です。サーブは手首が頭上に上がる動き、ストロークは腕の横方向の大きな動き、ボレーは比較的コンパクトな動きとして判定しています。
@@ -59,7 +59,7 @@ uv run tennis-serve segment outputs/my-kabeuchi --force
 候補区間を動画上で確認しながら修正できます。
 
 ```bash
-uv run tennis-serve web outputs/my-kabeuchi --port 8765
+uv run tennis-pose-analysis web outputs/my-kabeuchi --port 8765
 ```
 
 ブラウザで `http://127.0.0.1:8765` を開きます。
@@ -79,7 +79,7 @@ uv run tennis-serve web outputs/my-kabeuchi --port 8765
 Web UI で `代表` にした区間だけ、元動画から切り出して高 fps で再解析できます。
 
 ```bash
-uv run tennis-serve analyze-representatives outputs/my-kabeuchi \
+uv run tennis-pose-analysis analyze-representatives outputs/my-kabeuchi \
   --video videos/my-kabeuchi.mp4 \
   --sample-fps 30 \
   --padding-seconds 1
@@ -88,7 +88,7 @@ uv run tennis-serve analyze-representatives outputs/my-kabeuchi \
 特定の区間だけ呼ぶ場合:
 
 ```bash
-uv run tennis-serve analyze-representatives outputs/my-kabeuchi \
+uv run tennis-pose-analysis analyze-representatives outputs/my-kabeuchi \
   --video videos/my-kabeuchi.mp4 \
   --select serve:1 \
   --select stroke:3 \

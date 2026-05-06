@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from tennis_serve.segment import ensure_auto_segments, read_segments, write_segments, write_segments_json
+from tennis_pose_analysis.segment import ensure_auto_segments, read_segments, write_segments, write_segments_json
 
 
 ASSET_DIR = Path(__file__).with_name("web_assets")

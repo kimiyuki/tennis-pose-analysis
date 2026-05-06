@@ -582,7 +582,7 @@ wheels = [
 ]
 
 [[package]]
-name = "tennis-serve"
+name = "tennis-pose-analysis"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
