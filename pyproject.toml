@@ -1,0 +1,30 @@
+[project]
+name = "tennis-serve"
+version = "0.1.0"
+description = "Tennis wall-practice pose analysis pipeline."
+authors = [
+    { name = "kimiyuki shirai", email = "kimiyuki@gmail.com" }
+]
+dependencies = [
+    "mediapipe>=0.10.14",
+    "numpy>=1.26",
+    "opencv-python>=4.10",
+]
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+
+[project.scripts]
+tennis-serve = "tennis_serve.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tennis_serve"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/tennis_serve/web_assets" = "tennis_serve/web_assets"
